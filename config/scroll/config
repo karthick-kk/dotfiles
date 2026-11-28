@@ -183,14 +183,23 @@ include /etc/scroll/config.d/*
     bindsym $mod+Right focus right
 
     # Move (niri Mod+Shift+hjkl / arrows)
-    bindsym $mod+Shift+h move left
+    # h/l and Left/Right use `nomode` so they expel the window out of its
+    # column into a new column on that side. Without `nomode`, `move
+    # left|right` calls layout_move_container_mode, which only moves within a
+    # matching parent layout — inside a vertical column (the usual scroll
+    # case) it is a no-op, so you could only ever move up/down. j/k stay
+    # moded: reordering within the current column is what up/down should do.
+    # Home/End use `nomode` to send the window to the start/end of the row.
+    bindsym $mod+Shift+h move left nomode
     bindsym $mod+Shift+j move down
     bindsym $mod+Shift+k move up
-    bindsym $mod+Shift+l move right
-    bindsym $mod+Shift+Left move left
+    bindsym $mod+Shift+l move right nomode
+    bindsym $mod+Shift+Left move left nomode
     bindsym $mod+Shift+Down move down
     bindsym $mod+Shift+Up move up
-    bindsym $mod+Shift+Right move right
+    bindsym $mod+Shift+Right move right nomode
+    bindsym $mod+Shift+Home move beginning nomode
+    bindsym $mod+Shift+End move end nomode
 
     # Clear all notifications (dunst)
     bindsym $mod+Backspace exec dunstctl close-all
