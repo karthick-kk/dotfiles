@@ -20,51 +20,51 @@
   margin-right: 0;
 }
 
-/* GNOME-panel style workspace switcher (dimensions taken from
-   gnome-shell data/theme/gnome-shell-sass/widgets/_workspace-switcher.scss:
-   $ws_indicator_height=32px, inactive dot = 32/6 ≈ 5px @ 50% fg,
-   active = 32/3 ≈ 11px solid fg). Active is a wider pill per request.
-   waybar CSS has no `height`; symmetric vertical margins shrink the
-   button from the 32px bar and center it. */
-#workspaces button {
-  all: initial;
-  min-width: 10px;
-  min-height: 10px;
-  padding: 0;
-  margin: 11px 5px;
+/* Static 10-workspace strip inside ONE rounded dark-grey capsule.
+   Persistent placeholder workspaces (.empty) render as dim dots; real
+   workspaces render brighter; the focused one is a wide white pill. */
+#workspaces {
+  background-color: rgba(58, 58, 58, 0.90);
   border-radius: 9999px;
-  background-color: rgba(255, 255, 255, 0.5);
+  margin: 2px 0;
+  padding: 0 7px;
 }
 
-/* .active = niri/workspaces (ampersand fork); .focused = sway/workspaces.
-   Same pill for whichever module the running session provides. */
-#workspaces button.active,
-#workspaces button.focused {
-  min-width: 48px;
-  min-height: 14px;
-  margin: 9px 5px;
+/* Keep the inactive button square. min-height alone let GTK's natural button
+   height win, stretching these into vertical pills. Symmetric vertical
+   margins plus the 10px minimum keep these round at the bar's effective
+   height (Waybar reports 36px minimum on this setup). */
+#workspaces button {
+  all: initial;
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  border: none;
+  /* Bar is 36px tall here (Waybar's module minimum); capsule insets 2px top
+     and bottom, so 10px margins leave the 12px dot exactly centred. */
+  margin: 10px 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* OCCUPIED = real workspace. Waybar marks empty persistent placeholders
+   with .empty; the remaining (non-focused) workspaces are occupied. */
+#workspaces button:not(.empty) {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+/* Focused workspace: wider pill, close to Ubuntu GNOME's active indicator. */
+#workspaces button.focused,
+#workspaces button.active {
+  min-width: 68px;
+  min-height: 16px;
+  margin: 8px 7px;
   border-radius: 9999px;
   background-color: #ffffff;
 }
 
-/* Dynamic workspaces on stock waybar: stock 0.15's niri/workspaces has no
-   hide-empty option (it tags buttons with the "empty" class only), so hide
-   empty non-active workspaces via CSS — zero-size buttons vanish from the
-   row (GTK boxes skip hidden/zero-size children). :not(.active) matters:
-   the ACTIVE workspace can be empty and its pill must stay visible.
-   (sway destroys empty workspaces anyway, so this is belt-and-suspenders
-   for the sway/workspaces module.) */
-#workspaces button.empty:not(.active),
-#workspaces button.empty:not(.focused) {
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  background-color: transparent;
-}
-
-/* Labels are empty (no numbers), but an empty label still requests full font
-   height and stretches the dot — collapse it. */
+/* Labels are empty (format ""), but an empty label still requests full font
+   height and would stretch the dot — collapse it. */
 #workspaces button label {
   all: initial;
   font-size: 2px;
@@ -82,10 +82,17 @@
 #bluetooth,
 #pulseaudio,
 #clock,
+#window,
 #custom-menu,
 #custom-expand-icon {
   min-width: 8px;
   margin: 0 12px;
+}
+
+/* Focused app name on the left: quieter than the rest of the bar. */
+#window {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 500;
 }
 
 #cpu {

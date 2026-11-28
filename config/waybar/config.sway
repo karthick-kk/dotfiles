@@ -5,10 +5,13 @@
   "spacing": 0,
   "height": 32,
   "modules-left": [
-    "sway/workspaces"
+    // Focused application name only (app_id, e.g. "floorp"). See the
+    // "sway/window" block below.
+    "sway/window"
   ],
   "modules-center": [
-    "clock"
+    // Static 10-workspace pill (1..10), centred per request.
+    "sway/workspaces"
   ],
   "modules-right": [
     // "custom/sysinfo",
@@ -28,23 +31,42 @@
     "temperature",
     "custom/gpu",
     "battery",
-    "custom/power"
+    "custom/power",
+    // Clock moved out of the centre to the extreme right (per request).
+    "clock"
   ],
-  // Port of niri/workspaces behaviour:
-  //   - dynamic dots: sway destroys empty workspaces, so like niri only
-  //     occupied/focused workspaces get a dot (empty format + style.css).
-  //   - left-click activates the workspace ("activate" is waybar's
-  //     sway/workspaces switch command).
-  //   - right-click on niri opened the overview; wofi's window list is the
-  //     sway equivalent.
-  //   - middle-click on niri opened walker's niri-action launcher; the sway
-  //     app switcher takes that slot.
+  // Port of niri/workspaces behaviour. Click targets follow Waybar's
+  // sway/workspaces module: left-click activates, right-click opens wofi's
+  // window list (niri overview equivalent), middle-click runs the app switcher.
   "sway/workspaces": {
+    // Static strip: waybar creates a placeholder button for each of these
+    // even when sway does not have the workspace yet (sway destroys empty
+    // workspaces). Placeholders carry the "empty" class, which style.css
+    // renders as a dim dot; real (occupied) workspaces get the brighter dot.
+    // Keys are workspace NAMES — sway names them "1".."10" (Mod+0 goes to 10).
+    "persistent-workspaces": {
+      "1": [],
+      "2": [],
+      "3": [],
+      "4": [],
+      "5": [],
+      "6": [],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": []
+    },
     "format": "",
     "tooltip": false,
     "on-click": "activate",
     "on-click-right": "wofi --show window",
     "on-click-middle": "/home/kk/.config/sway/app_switcher.sh"
+  },
+  // Focused window's application only (app_id), e.g. "floorp". No title.
+  "sway/window": {
+    "format": "{app_id}",
+    "max-length": 24,
+    "tooltip": false
   },
   "clock": {
     "format": "{:%b %d %H:%M}",

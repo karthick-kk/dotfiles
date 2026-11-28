@@ -129,9 +129,18 @@ system-wide). Optional — Mod+Grave works without it.
 
 ## Bar modules
 
-Left: workspace pills. Centre: clock. Right: tray, blue-light, volume,
-Bluetooth, BT device batteries, network icon + rate, **CPU %**, **MEM %**,
-**CPU temp**, **GPU util / VRAM / GPU temp**, battery, power menu.
+Left: **focused app name** only (`sway/window` with `format: "{app_id}"`, so
+it reads `floorp`, `zcode`, … — never a window title).
+
+Centre: **static 10-workspace strip**. `persistent-workspaces` makes waybar
+render all ten positions even though sway destroys empty workspaces, so the
+strip never changes width. It sits inside one rounded dark-grey capsule, with
+three dot tiers: empty = dim, occupied = bright, focused = wide white pill.
+Workspace names are sway's `1`..`10` (`Mod+0` selects the tenth).
+
+Right: tray, blue-light, volume, Bluetooth, BT device batteries, network icon
++ rate, **CPU %**, **MEM %**, **CPU temp**, **GPU util / VRAM / GPU temp**,
+battery, power menu, and the clock at the extreme right.
 
 `scripts/gpu.sh` makes a single `nvidia-smi` call and parses it in pure bash
 (2 forks instead of 7). Intervals are tuned to keep process churn low — the
