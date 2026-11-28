@@ -89,7 +89,8 @@ if [ "$INSTALL_DEPS" -eq 1 ]; then
       pkg_install sway foot wofi dunst grim slurp wl-clipboard swaylock \
         imagemagick brightnessctl jq swaybg gnome-keyring keyd \
         autotiling playerctl bluez bluez-utils networkmanager \
-        ttf-cascadia-mono-nerd pavucontrol btop
+        ttf-cascadia-mono-nerd pavucontrol btop \
+        python-gobject gtk3 gtk-layer-shell
       # GPU module (scripts/gpu.sh) needs nvidia-smi from nvidia-utils.
       pkg_install nvidia-utils 2>/dev/null || \
         warn "nvidia-utils not in repos — install it with your NVIDIA driver (GPU module needs nvidia-smi)"
@@ -100,13 +101,14 @@ if [ "$INSTALL_DEPS" -eq 1 ]; then
       pkg_install sway foot wofi dunst grim slurp wl-clipboard swaylock \
         ImageMagick brightnessctl jq swaybg gnome-keyring keyd \
         autotiling playerctl bluez bluez-tools NetworkManager \
-        ttf-cascadia pavucontrol btop
+        ttf-cascadia pavucontrol btop python3-gobject gtk3 gtk-layer-shell
       warn "AUR-only extras (bluetui, impala, lxpolkit) have no dnf build — see README"
       ;;
     apt)
       pkg_install sway foot wofi dunst grim slurp wl-clipboard swaylock \
         imagemagick brightnessctl jq swaybg gnome-keyring \
-        playerctl bluez network-manager pavucontrol btop
+        playerctl bluez network-manager pavucontrol btop \
+        python3-gi gir1.2-gtk-3.0 gir1.2-gtklayershell-0.1
       warn "autotiling, keyd and lxpolkit may not be packaged on your release — see README"
       ;;
     *)

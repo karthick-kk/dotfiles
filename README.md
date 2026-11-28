@@ -86,6 +86,7 @@ can leave the display permanently black on `nvidia-drm` wake. Lock with
 | `screenshot.sh` | `Print`, `Ctrl+Print`, `Alt+Print` | area / full / window → file + clipboard |
 | `keybinds-help.sh` | `Mod+/` | floating cheat sheet parsed from the live config |
 | `lock.sh` | `Mod+L` | grim capture + blur/dim → swaylock (auto-detects output) |
+| `workspace_overview.py` | Arch launcher in the bar | full-screen layer-shell grid of all ten workspaces; click a tile or use 1–9 / 0 to switch. Esc closes it |
 
 Two sway quirks these scripts work around, worth knowing if you edit them:
 
@@ -110,7 +111,7 @@ Two sway quirks these scripts work around, worth knowing if you edit them:
 
 Core: `sway foot wofi dunst grim slurp wl-clipboard swaylock imagemagick
 brightnessctl jq swaybg gnome-keyring autotiling playerctl bluez
-networkmanager keyd pavucontrol btop`
+networkmanager keyd pavucontrol btop python-gobject gtk3 gtk-layer-shell`
 
 GPU module: `nvidia-utils` (provides `nvidia-smi`). Without it the GPU module
 renders nothing — it fails soft rather than erroring.
@@ -129,8 +130,17 @@ system-wide). Optional — Mod+Grave works without it.
 
 ## Bar modules
 
-Left: **focused app name** only (`sway/window` with `format: "{app_id}"`, so
-it reads `floorp`, `zcode`, … — never a window title).
+Left: **Arch launcher**, then **focused app name** only (`sway/window` with
+`format: "{app_id}"`, so it reads `floorp`, `zcode`, … — never a window
+title).
+
+The launcher is the Arch logo as a **Nerd Font glyph** (`U+F303`, provided by
+the bar's own CaskaydiaMono font) rather than an image file: no asset to ship,
+no `image` module, and it stays sharp at any size. Clicking it opens
+`sway/workspace_overview.py` — a layer-shell grid showing all ten workspaces
+with the apps in each. Sway only renders the visible workspace, so real
+thumbnails of hidden workspaces are not possible; app names are the honest
+summary.
 
 Centre: **static 10-workspace strip**. `persistent-workspaces` makes waybar
 render all ten positions even though sway destroys empty workspaces, so the

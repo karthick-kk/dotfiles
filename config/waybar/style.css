@@ -40,9 +40,12 @@
   min-height: 12px;
   padding: 0;
   border: none;
-  /* Bar is 36px tall here (Waybar's module minimum); capsule insets 2px top
-     and bottom, so 10px margins leave the 12px dot exactly centred. */
-  margin: 10px 7px;
+  /* Fit inside the configured 32px bar: capsule 2px top/bottom + 12px dot
+     + 8px margins = 32. Anything larger makes Waybar raise the WHOLE bar to
+     the module minimum (it logs "Requested height: 32 is less than the
+     minimum height: N required by the modules"), which is what made the bar
+     look fatter than configured. */
+  margin: 8px 7px;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.22);
 }
@@ -58,7 +61,8 @@
 #workspaces button.active {
   min-width: 68px;
   min-height: 16px;
-  margin: 8px 7px;
+  /* 2px capsule inset + 16px pill + 6px margins = 32, same budget as the dots. */
+  margin: 6px 7px;
   border-radius: 9999px;
   background-color: #ffffff;
 }
@@ -87,6 +91,20 @@
 #custom-expand-icon {
   min-width: 8px;
   margin: 0 12px;
+}
+
+/* Arch launcher. The size MUST be set on the inner label too: waybar's
+   global "*" rule pins label font-size to 15px, so a font-size on the module
+   container alone is ignored and the glyph stays tiny. */
+#custom-arch,
+#custom-arch label {
+  font-size: 21px;
+  margin: 0 10px 0 8px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+#custom-arch:hover {
+  color: #1793d1;
 }
 
 /* Focused app name on the left: quieter than the rest of the bar. */

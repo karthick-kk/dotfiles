@@ -116,10 +116,13 @@ exec_always sh -c 'pkill -x autotiling; sleep 0.2; exec autotiling'
 include /etc/sway/config.d/*
 
 ### Key bindings
-    # Mod+Grave: keyd turns a lone Super tap into Meta+Grave
-    # (/etc/keyd/default.conf). niri opened the overview here; sway's closest
-    # equivalent is wofi's window list.
-    bindsym $mod+grave exec wofi --show window
+    # Bare Super tap opens the workspace overview. keyd turns a lone Super tap
+    # into Meta+Grave (/etc/keyd/default.conf), and this is the bind it lands
+    # on. The bar's Arch launcher runs the same script.
+    # Holding Super still works as a normal modifier for every other bind.
+    # (The window list is still reachable: right-click a workspace dot in the
+    # bar, or Mod+Shift+Tab for the app switcher.)
+    bindsym $mod+grave exec --no-startup-id /home/kk/.config/sway/workspace_overview.py
 
     # Basics
     bindsym $mod+Return exec $term
