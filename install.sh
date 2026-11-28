@@ -304,8 +304,8 @@ log "Done"
 cat <<EOF
 
 Next steps:
-  1. Log out and pick "Sway" at your login manager (GDM/SDDM).
-     The entry passes --unsupported-gpu for NVIDIA.
+  1. Log out and pick "Scroll" at your login manager (GDM/SDDM).
+     sway remains installed as the fallback session.
   2. waybar starts automatically via sway's exec_always in the config.
   3. nvidia-smi must work for the GPU module -- verify: nvidia-smi -L
 
