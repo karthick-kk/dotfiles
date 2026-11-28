@@ -241,11 +241,17 @@ include /etc/scroll/config.d/*
     # (sway's Mod+W `layout toggle tabbed splith` is gone under scroll:
     # it removed all sway/i3 layouts — the scroller is the one layout.)
 
-    # Floating windows still exist under scroll. Mod+Space now runs scroll's
-    # easymotion-style jump (flash labels over every window, type to focus) —
+    # Floating windows still exist under scroll. Mod+Space runs scroll's
+    # easymotion-style jump (flash labels over every visible window on the
+    # active workspace; type the label or click a window to focus + exit) —
     # the sway mode_toggle it replaces has no scroller equivalent.
+    # `jump active` is NOT valid: "active"/"all" is only a second-arg
+    # modifier for subcommands (jump tiling active, jump all all, ...), so
+    # as the first argument it fails with "Invalid argument active" and the
+    # binding does nothing. Bare `jump` labels every visible window on the
+    # active workspace, which is the easymotion equivalent we want.
     bindsym $mod+Shift+space floating toggle
-    bindsym $mod+space jump active
+    bindsym $mod+space jump
 
     # Column width: scroll cycles preset widths natively (no helper script).
     bindsym $mod+r cycle_size h next
