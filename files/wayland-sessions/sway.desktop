@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Sway
+Comment=An i3-compatible Wayland compositor (NVIDIA proprietary: --unsupported-gpu)
+Exec=sway --unsupported-gpu
+Type=Application
+# Sets XDG_CURRENT_DESKTOP=sway, which waybar's launch.sh uses to pick
+# config.sway. Matches the value in the distro's own sway.desktop.
+DesktopNames=sway;wlroots

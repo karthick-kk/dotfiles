@@ -36,7 +36,10 @@
   background-color: rgba(255, 255, 255, 0.5);
 }
 
-#workspaces button.active {
+/* .active = niri/workspaces (ampersand fork); .focused = sway/workspaces.
+   Same pill for whichever module the running session provides. */
+#workspaces button.active,
+#workspaces button.focused {
   min-width: 48px;
   min-height: 14px;
   margin: 9px 5px;
@@ -48,8 +51,11 @@
    hide-empty option (it tags buttons with the "empty" class only), so hide
    empty non-active workspaces via CSS — zero-size buttons vanish from the
    row (GTK boxes skip hidden/zero-size children). :not(.active) matters:
-   the ACTIVE workspace can be empty and its pill must stay visible. */
-#workspaces button.empty:not(.active) {
+   the ACTIVE workspace can be empty and its pill must stay visible.
+   (sway destroys empty workspaces anyway, so this is belt-and-suspenders
+   for the sway/workspaces module.) */
+#workspaces button.empty:not(.active),
+#workspaces button.empty:not(.focused) {
   min-width: 0;
   min-height: 0;
   margin: 0;
@@ -68,6 +74,9 @@
 
 #tray,
 #cpu,
+#memory,
+#temperature,
+#custom-gpu,
 #battery,
 #network,
 #bluetooth,

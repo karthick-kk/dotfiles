@@ -1,0 +1,22 @@
+# Editor / OS cruft
+.DS_Store
+*.swp
+*~
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# Config backups — these are local safety copies, never publish them.
+# (install.sh writes *.pre-install.<date>; hand-edits leave *.bak*)
+*.bak
+*.bak.*
+*.backup
+*.orig
+*.pre-install.*
+*.pre-niri-port.*
+config-backup-*
+
+# Session/build artefacts
+waybar-fork/_codeql_detected_source_root
