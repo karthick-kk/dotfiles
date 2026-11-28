@@ -82,7 +82,7 @@ Extra binds under scroll:
 | `Mod+R` / `Mod+Shift+R` | cycle column width (`cycle_size h next/prev`) |
 
 Animations ship enabled with upstream Scroll's defaults (Bezier/spring/decay
-curves, crossfade) — see the `animations` block in `config/scroll/config`.
+curves) — see the `animations` block in `config/scroll/config`.
 
 ## What gets installed
 
