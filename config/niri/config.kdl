@@ -45,10 +45,15 @@ output "HDMI-A-2" {
     scale 1.3333333
 }
 
-// Top-left hot-corner: mouse-to-corner opens the overview (niri default).
+// Hot corners: explicitly OFF. niri 25.11+ defaults to top-left ON when no
+// corner is named (niri wiki: "If no corners are explicitly set, the top-left
+// corner will be active by default"), so merely deleting the old
+// `hot-corners { top-left }` block leaves the corner active. `off` disables all
+// hot corners, so the top-left hover no longer pops the overview. The overview
+// now lives on a bare Super tap (see the Mod+Grave bind below), matching sway.
 gestures {
     hot-corners {
-        top-left
+        off
     }
 }
 
